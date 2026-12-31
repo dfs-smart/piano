@@ -6,7 +6,7 @@
 <title>Фортепиано: единый плеер</title>
 <meta name="claude:search" content="Единый учебный плеер для разучивания фортепианных пьес по неделям и слоям: два ноктюрна Шопена, Серенада, Па-де-де, Love of My Life и Davy Jones. Нотный стан с перемоткой по нажатию, светящаяся клавиатура с аппликатурой, темп и пошаговый режим. Подключается к цифровому пианино по MIDI и ждёт, пока сыграешь нужные ноты, как тренажёр в стиле Synthesia.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="version" content="2.11">
+<meta name="version" content="2.11.1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -205,7 +205,7 @@ html.flip body{position:fixed;inset:0;overflow:auto;margin:0;transform:rotate(18
         <li>«Играю сам»: мигающие клавиши — что нажать сейчас, с номером пальца. Цвет — рука: <b style="color:var(--rh)">красная — правая</b>, <b style="color:var(--lh)">синяя — левая</b>; клавиши в полоску играет сам плеер. Сыграл верно — плеер идёт дальше, ошибка вспыхивает красным. В «Ещё» можно выбрать, какой рукой играешь: вторую сыграет плеер.</li>
         <li>«Звук через пианино» — плеер играет образец прямо на Clavinova, её собственным звуком.</li>
       </ol>
-      <p class="mut"><b>Планшет Android:</b> открывай плеер по ссылке <b>https://dfs-smart.github.io/piano/</b> в Chrome и добавь на главный экран (⋮ → «Добавить на главный экран»). Пианино — кабелем USB-OTG или по Bluetooth MIDI. </p>
+      <p class="mut"><b>Планшет Android:</b> открывай плеер по ссылке <b>https://raw.githack.com/dfs-smart/piano/main/index.html</b> в Chrome и добавь на главный экран (⋮ → «Добавить на главный экран»). Пианино — кабелем USB-OTG или по Bluetooth MIDI. </p>
       <p class="mut">На iPhone браузеры Safari и Chrome MIDI не видят: подключение возможно только в браузере с поддержкой Web MIDI из App Store. Без пианино режим «Играю сам» работает от нажатий на экранную клавиатуру.</p>
     </div>
     <div class="card" id="secCard"><h3>Что звучит в пьесе</h3><ul id="secs"></ul></div>
@@ -314,7 +314,7 @@ function midiHelp(kind,err){let h='';const fname=`piano-player-v${VER||''}.html`
  if(kind==='frame')h=`<h3>Здесь пианино не подключить</h3><p>Окно Claude не даёт странице доступ к MIDI. Открой файл плеера <b>${esc(fname)}</b> прямо в Chrome — там подключение работает.</p>`;
  else if(kind==='nomidi')h=`<h3>${esc(brName)} не умеет работать с MIDI</h3><p>Открой плеер в <b>Chrome</b>${isAndr?' (на планшете — Chrome из Google Play)':' или Edge'}. ${isMi?'Mi Браузер подключать пианино не умеет. ':''}Safari и все браузеры на iPhone и iPad MIDI тоже не поддерживают.</p>`;
  else if(kind==='insecure'){const fa=fp||'file:///sdcard/Download/Telegram/';h=`<h3>Плеер открыт через «Файлы» — так пианино не подключится</h3>
-  <p style="font-size:16px"><b>Самый простой способ:</b> открой плеер по ссылке ${cpAddr('https://dfs-smart.github.io/piano/')} в Chrome. Там пианино подключается сразу. Добавь страницу на главный экран: ⋮ → «Добавить на главный экран».</p>
+  <p style="font-size:16px"><b>Самый простой способ:</b> открой плеер по ссылке ${cpAddr('https://raw.githack.com/dfs-smart/piano/main/index.html')} в Chrome. Там пианино подключается сразу. Добавь страницу на главный экран: ⋮ → «Добавить на главный экран».</p>
   <p class="mut">Почему файл не работает: при открытии из папки или Telegram Chrome получает адрес <code>${esc(location.protocol)}//…</code> и сразу отказывает в MIDI. Сама страница перейти на правильный адрес не может, Chrome это запрещает. Нужно один раз вставить адрес вручную:</p>
   <p style="text-align:center;margin:12px 0"><button class="go" data-cp="${esc(fa)}" style="font-size:17px;padding:10px 18px">1. Скопировать адрес плеера</button><br><code style="font-size:12px">${esc(fa)}</code></p>
   <ol start="2"><li>В Chrome нажми <b>+</b> (новая вкладка), нажми на адресную строку, удерживай палец → <b>«Вставить»</b> → «Перейти».</li>
