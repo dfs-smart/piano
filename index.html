@@ -6,7 +6,7 @@
 <title>Фортепиано: единый плеер</title>
 <meta name="claude:search" content="Единый учебный плеер для разучивания фортепианных пьес по неделям и слоям: два ноктюрна Шопена, Серенада, Па-де-де, Love of My Life и Davy Jones. Нотный стан с перемоткой по нажатию, светящаяся клавиатура с аппликатурой, темп и пошаговый режим. Подключается к цифровому пианино по MIDI и ждёт, пока сыграешь нужные ноты, как тренажёр в стиле Synthesia.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="version" content="2.12">
+<meta name="version" content="2.12.1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -331,6 +331,13 @@ function midiHelp(kind,err){let h='';const fname=`piano-player-v${VER||''}.html`
  $('mhBody').innerHTML=h;$('mhRetry').hidden=kind!=='denied';$('mh').hidden=false}
 $('mh').addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(b){copyTxt(b.dataset.cp,b);return}if(e.target.id==='mh'||e.target.id==='mhX')$('mh').hidden=true});
 $('mhRetry').addEventListener('click',()=>{$('mh').hidden=true;midiConnect()});
+// открыт по ссылке githack: если CDN отдал старую копию — сам перейти на свежую (тот же сайт, разрешение MIDI сохраняется)
+(function(){if(location.host!=='raw.githack.com'||!VER)return;
+ const num=v=>v.split('.').map(Number),newer=(a,b)=>{a=num(a);b=num(b);for(let i=0;i<Math.max(a.length,b.length);i++){const x=a[i]||0,y=b[i]||0;if(x!==y)return x>y}return false};
+ fetch('https://raw.githubusercontent.com/dfs-smart/piano/main/index.html?t='+Date.now(),{cache:'no-store',headers:{Range:'bytes=0-4000'}}).then(r=>r.text()).then(t=>{
+  const m=/name="version" content="([^"]+)"/.exec(t);if(!m||!newer(m[1],VER))return;
+  const k='pp-upd-'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1);
+  toast('Загружаю новую версию '+m[1]+'…',3000);setTimeout(()=>location.replace(location.origin+location.pathname+'?v='+m[1]+location.hash),600)}).catch(()=>{})})();
 // открыт правильно на Android — один раз подсказать про значок на главном экране
 if(isAndr&&location.protocol==='file:'&&!LS.get('fileTip',0)){LS.set('fileTip',1);setTimeout(()=>toast('Плеер открыт правильно. Чтобы открывать его в одно касание: ⋮ → <b>«Добавить на главный экран»</b>. Потом нажми значок клавиатуры и разреши MIDI.',12000),1500)}
 async function midiConnect(){
